@@ -1,8 +1,6 @@
 from setuptools import setup
 import os
 
-import versioneer
-
 
 # Create list of data files
 def find_data_files(directory):
@@ -20,9 +18,10 @@ def find_data_files(directory):
 
 extra_files = find_data_files("popsynth/data")
 
+# Static version (was versioneer, which needs pkg_resources / git-tag
+# introspection that breaks editable installs under uv on Python 3.12).
 setup(
-    version=versioneer.get_version(),
+    version="1.1.1+py312",
     include_package_data=True,
     package_data={"": extra_files},
-    cmdclass=versioneer.get_cmdclass(),
 )
