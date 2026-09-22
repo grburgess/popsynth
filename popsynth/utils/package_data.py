@@ -1,12 +1,9 @@
+from importlib import resources
 from pathlib import Path
-
-import pkg_resources
 
 
 def get_path_of_data_file(data_file) -> Path:
-    file_path = pkg_resources.resource_filename(
-        "popsynth", "data/%s" % data_file
-    )
+    file_path = resources.files("popsynth") / "data" / data_file
 
     return Path(file_path)
 
