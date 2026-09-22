@@ -55,8 +55,8 @@ class TruncatedNormalAuxSampler(AuxiliarySampler):
             size=size,
         )
 
-        assert np.alltrue(self._true_values >= self.lower)
-        assert np.alltrue(self._true_values <= self.upper)
+        assert np.all(self._true_values >= self.lower)
+        assert np.all(self._true_values <= self.upper)
 
     def observation_sampler(self, size):
 
