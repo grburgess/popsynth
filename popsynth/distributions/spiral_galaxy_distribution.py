@@ -1,5 +1,5 @@
 import numpy as np
-from scipy import random as rd
+import numpy.random as rd
 
 from popsynth.distribution import DistributionParameter
 from popsynth.distributions.spherical_distribution import SphericalDistribution
