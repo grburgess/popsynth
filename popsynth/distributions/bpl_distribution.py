@@ -50,7 +50,12 @@ class BPLDistribution(LuminosityDistribution):
             ll, self.Lmin, self.Lbreak, self.Lmax, self.alpha, self.beta
         )
 
-        integrand = integrate.quad(f, self.Lmin, self.Lmax)[0]
+        # quad requires a python scalar; bpl() always returns an array
+        # (numpy>=2 no longer implicitly converts a 1-element array to a
+        # scalar for scipy.integrate.quad).
+        integrand = integrate.quad(
+            lambda ll: f(ll).item(), self.Lmin, self.Lmax
+        )[0]
 
         # normalize
 
