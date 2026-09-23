@@ -20,6 +20,7 @@ from .pareto_populations import (
     ParetoZPowerCosmoPopulation,
     ParetoZPowerSphericalPopulation,
 )
+from .sbpl_population import SBPLZPowerCosmoPopulation
 from .schechter_populations import (
     SchechterHomogeneousSphericalPopulation,
     SchechterSFRPopulation,
@@ -46,6 +47,7 @@ __all__ = [
     "BPLSFRPopulation",
     "BPLZPowerSphericalPopulation",
     "BPLZPowerCosmoPopulation",
+    "SBPLZPowerCosmoPopulation",
     "SchechterHomogeneousSphericalPopulation",
     "SchechterSFRPopulation",
     "SchechterZPowerSphericalPopulation",
