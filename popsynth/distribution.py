@@ -371,7 +371,7 @@ class SpatialDistribution(Distribution):
         else:
 
             r_out = rejection_sample(
-                size, ymax, self.r_max, dNdr_norm
+                size, ymax, self.r_max, dNdr_norm, rng=self.rng
             )  # type: ArrayLike
 
         self._distances = np.array(r_out)  # type: ArrayLike

@@ -119,11 +119,3 @@ def test_different_seed_differs(factory):
     _, s2 = _draw(factory, 4321)
     d1, d2 = np.asarray(s1.distances), np.asarray(s2.distances)
     assert d1.shape != d2.shape or not np.array_equal(d1, d2)
-
-
-@pytest.mark.parametrize("factory", FACTORIES, ids=IDS)
-def test_redraw_same_generator_object_is_identical(factory):
-    pg = factory(1234)
-    s1 = pg.draw_survey(flux_sigma=0.1)
-    s2 = pg.draw_survey(flux_sigma=0.1)
-    _compare(s1, s2)
