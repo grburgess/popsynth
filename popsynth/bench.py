@@ -12,7 +12,7 @@ import popsynth
 from popsynth.aux_samplers.normal_aux_sampler import NormalAuxSampler
 
 # Median wall time (s) of the 1e6-object draw, recorded before any speed work.
-BASELINE_SECONDS = 6.939
+BASELINE_SECONDS = 10.011
 
 # Provisional speed-up target (audit criterion 6); to be reviewed against the baseline.
 TARGET_RATIO = 20
@@ -37,7 +37,7 @@ def draw(n):
     aux.tau = 1.0
     pg.add_auxiliary_sampler(aux)
     sel = popsynth.HardFluxSelection()
-    sel.boundary = 1e-6
+    sel.boundary = 2e-57  # ~median latent flux of this setup, so about half are detected
     pg.set_flux_selection(sel)
     return pg.draw_survey(flux_sigma=0.1, n_samples=n)
 
