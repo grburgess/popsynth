@@ -131,7 +131,7 @@ class Population(object):
         )
         self._phi: SimulatedVariable = SimulatedVariable(phi, phi, selection)
 
-        assert len(known_distances) + len(unknown_distance_idx) == sum(
+        assert len(known_distances) + len(unknown_distance_idx) == np.sum(
             selection
         ), "the distances are not the correct size"
 
@@ -163,7 +163,7 @@ class Population(object):
         self._graph = graph
 
         self._n_objects: int = len(selection)
-        self._n_detections: int = sum(self._selection)
+        self._n_detections: int = np.sum(self._selection)
         self._n_non_detections: int = self._n_objects - self._n_detections
 
         self._pop_synth: Optional[Dict[str, Any]] = pop_synth
@@ -903,7 +903,7 @@ class Population(object):
             unknown_distance_idx=np.array(unknown_distance_idx),
             fluxes=_selector(self._fluxes).latent,
             flux_obs=_selector(self._fluxes),
-            selection=np.ones(sum(selection), dtype=bool),
+            selection=np.ones(np.sum(selection), dtype=bool),
             flux_sigma=self._flux_sigma,
             n_model=self._n_model,
             r_max=self._r_max,
@@ -929,7 +929,7 @@ class Population(object):
 
         info = "### %s simulation\nDetected %d out of %d objects" % (
             self._name,
-            sum(self._selection),
+            np.sum(self._selection),
             len(self._fluxes),
         )
 

@@ -129,7 +129,7 @@ class SelectionProbability(
 
             log.warning(f"selecting with {self.name} more than once!")
 
-        log.debug(f"{self.name} sampled {sum(self._selection)} objects")
+        log.debug(f"{self.name} sampled {np.sum(self._selection)} objects")
 
         self._is_sampled = True
 
@@ -159,11 +159,11 @@ class SelectionProbability(
 
     @property
     def n_selected(self) -> int:
-        return sum(self._selection)
+        return np.sum(self._selection)
 
     @property
     def n_non_selected(self) -> int:
-        return sum(~self._selection)
+        return np.sum(~self._selection)
 
     @property
     def n_objects(self) -> int:
