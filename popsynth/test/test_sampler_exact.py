@@ -5,6 +5,7 @@ never from the sampler's envelope.
 """
 
 import numpy as np
+import pytest
 import scipy.integrate as integrate
 import scipy.stats as stats
 
@@ -12,10 +13,7 @@ from popsynth.distributions.cosmological_distribution import ZPowerCosmoDistribu
 from popsynth.distributions.spherical_distribution import (
     ConstantSphericalDistribution,
 )
-from popsynth.utils.rejection_sample import (
-    envelope_rejection_sample,
-    rejection_sample,
-)
+from popsynth.utils.rejection_sample import envelope_rejection_sample
 
 N = 100_000
 PEAK = 3.0
@@ -76,7 +74,7 @@ def _run(d, seed, points=()):
     s = d._sampler_stats
     print(
         f"\n{type(d).__name__}: n={N} proposals={s['proposals']} "
-        f"violations={s['violations']} restarts={s['restarts']} p={p:.4g}"
+        f"violations={s['violations']} p={p:.4g}"
     )
     assert p > 0.01
     assert s["violations"] == 0
@@ -114,25 +112,32 @@ def _peak_density():
 
 def test_control_low_envelope_is_detected():
     d, f = _peak_density()
-    # envelope forced to 30 % of its height around the peak, guard off
+    # envelope forced to 30 % of its height around the peak, raise off
     scale = lambda c: np.where(np.abs(c - PEAK) < 0.05, 0.3, 1.0)
     x, _ = envelope_rejection_sample(
         N, f, d.r_max, rng=np.random.default_rng(14),
-        _envelope_scale=scale, _guard=False,
+        _envelope_scale=scale, _raise_on_violation=False,
     )
     p = stats.kstest(x, reference_cdf(f, d.r_max, PEAK_POINTS)).pvalue
-    print(f"\ncontrol (low envelope, guard off): n={N} p={p:.4g}")
+    print(f"\ncontrol (low envelope, raise off): n={N} p={p:.4g}")
     assert p < 0.01
 
 
-def test_old_flat_ceiling():
+def test_violation_raises():
     d, f = _peak_density()
-    ymax = np.max(f(np.linspace(0.0, d.r_max, 500)))
-    n = 20_000
-    x = rejection_sample(n, ymax, d.r_max, f, rng=np.random.default_rng(15))
-    p = stats.kstest(x, reference_cdf(f, d.r_max, PEAK_POINTS)).pvalue
-    true_max = f(np.array([PEAK]))[0]
-    print(
-        f"\nold flat ceiling: n={n} ymax/true_max={ymax / true_max:.4f} p={p:.4g}"
-        + ("" if p < 0.01 else "  (P2 did not reproduce on this case)")
-    )
+    scale = lambda c: np.where(np.abs(c - PEAK) < 0.05, 0.3, 1.0)
+    with pytest.raises(RuntimeError, match="exceeds the envelope in bin"):
+        envelope_rejection_sample(
+            N, f, d.r_max, rng=np.random.default_rng(14), _envelope_scale=scale
+        )
+
+
+def test_assumption_check_raises():
+    # turning points one grid cell apart (h = 5 / 4096): grid alternates
+    h = 5.0 / 4096
+    f = lambda r: 1.0 + 0.5 * np.sin(np.pi * r / h + 0.5)
+    with pytest.raises(RuntimeError, match="two turning points"):
+        envelope_rejection_sample(10, f, 5.0, rng=np.random.default_rng(1))
+
+
+# The old flat 500-point ceiling (P2) is tested with power in test_bug_p2.py.
