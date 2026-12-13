@@ -15,6 +15,8 @@ def _ks_p_value(normalize):
         d = ConstantSphericalDistribution(seed=1234)
         d.Lambda = 1.0
         d.r_max = 5.0
+        if hasattr(d, "set_rng"):  # Generator API (after R3); the global seed above serves pre-R3 commits
+            d.set_rng(np.random.default_rng(1234))
         d.draw_distance(size=20000, normalize=normalize)
         r = np.asarray(d.distances)
 
