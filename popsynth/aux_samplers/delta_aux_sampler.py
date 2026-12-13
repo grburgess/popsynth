@@ -41,7 +41,7 @@ class DeltaAuxSampler(AuxiliarySampler):
         if self._is_observed:
 
             self._obs_values = stats.norm.rvs(
-                loc=self._true_values, scale=self.sigma, size=size
+                random_state=self.rng, loc=self._true_values, scale=self.sigma, size=size
             )
 
         else:

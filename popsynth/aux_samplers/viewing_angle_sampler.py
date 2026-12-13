@@ -31,7 +31,7 @@ class ViewingAngleSampler(NonObservedAuxSampler):
         :type size: int
         """
 
-        theta_inverse = np.random.uniform(
+        theta_inverse = self.rng.uniform(
             0.0, 1 - np.cos(np.deg2rad(self.max_angle)), size=size
         )
 

@@ -44,5 +44,5 @@ class SchechterDistribution(LuminosityDistribution):
 
     def draw_luminosity(self, size=1):
 
-        xs = 1 - np.random.uniform(size=size)
+        xs = 1 - self.rng.uniform(size=size)
         return self.Lmin * sf.gammaincinv(1 + self.alpha, xs)

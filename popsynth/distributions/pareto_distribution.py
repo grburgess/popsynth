@@ -44,4 +44,4 @@ class ParetoDistribution(LuminosityDistribution):
 
     def draw_luminosity(self, size: int = 1):
 
-        return (np.random.pareto(self.alpha, size) + 1) * self.Lmin
+        return (self.rng.pareto(self.alpha, size) + 1) * self.Lmin

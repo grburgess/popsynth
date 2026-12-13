@@ -38,6 +38,6 @@ class Log10NormalDistribution(LuminosityDistribution):
 
     def draw_luminosity(self, size=1):
 
-        x = np.random.normal(loc=self.mu, scale=self.tau, size=size)
+        x = self.rng.normal(loc=self.mu, scale=self.tau, size=size)
 
         return np.power(10.0, x)

@@ -63,10 +63,11 @@ class BPLDistribution(LuminosityDistribution):
 
     def draw_luminosity(self, size=1):
 
-        u = np.atleast_1d(np.random.uniform(size=size))
+        u = np.atleast_1d(self.rng.uniform(size=size))
 
         return sample_bpl(
-            u, self.Lmin, self.Lbreak, self.Lmax, self.alpha, self.beta
+            u, self.Lmin, self.Lbreak, self.Lmax, self.alpha, self.beta,
+            rng=self.rng,
         )
 
 
@@ -135,7 +136,7 @@ def bpl(x, x0, x1, x2, a1, a2):
     return out * norm
 
 
-def sample_bpl(u, x0, x1, x2, a1, a2):
+def sample_bpl(u, x0, x1, x2, a1, a2, rng=None):
     """
     Sample from a broken power law
     between bounds.
@@ -147,6 +148,8 @@ def sample_bpl(u, x0, x1, x2, a1, a2):
     :param a1: Lower power law index
     :param a2: Upper power low index
     """
+    if rng is None:
+        rng = np.random.default_rng()
 
     # compute the weights with our integral function
     w1, w2, _ = integrate_pl(x0, x1, x2, a1, a2)
@@ -157,7 +160,7 @@ def sample_bpl(u, x0, x1, x2, a1, a2):
     # compute the bernoulli trials for lower piece of the function
     # *if we wanted to do the upper part... we just reverse our index*
     # We also compute these to bools for numpy array selection
-    idx = stats.bernoulli.rvs(w1, size=len(u)).astype(bool)
+    idx = (rng.random(len(u)) < w1).astype(bool)
 
     # inverse transform sample the lower part for the "successes"
     out[idx] = np.power(
