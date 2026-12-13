@@ -338,8 +338,8 @@ class SpatialDistribution(Distribution):
 
             dNdr_norm = dNdr
 
-        # exact accept/reject under a piecewise envelope with a
-        # violation guard (vectorised in r)
+        # exact accept/reject under a piecewise envelope that provably
+        # bounds dN/dr (vectorised in r); see docs/audit/sampler.md
         r_out, stats = envelope_rejection_sample(
             size, dNdr_norm, self.r_max, rng=self.rng
         )
