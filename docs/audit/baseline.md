@@ -1,6 +1,6 @@
 # Speed baseline (pre-optimisation)
 
-Recorded before any speed commit. Criterion 6 target (20×) is provisional until reviewed against this baseline.
+Recorded before any speed commit. Criterion 6 target: 20×, confirmed by the user 2026-12-13 against this baseline.
 
 - Code measured: `1a59b9a` + `popsynth/bench.py` (+ the P1 fix and `.python-version`, merged as `e2a8739`; neither touches the timed path, which uses `normalize=False`)
 - Machine: Apple M1 Max

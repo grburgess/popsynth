@@ -14,7 +14,7 @@ from popsynth.aux_samplers.normal_aux_sampler import NormalAuxSampler
 # Median wall time (s) of the 1e6-object draw, recorded before any speed work.
 BASELINE_SECONDS = 10.011
 
-# Provisional speed-up target (audit criterion 6); to be reviewed against the baseline.
+# Speed-up target (audit criterion 6): 20x, confirmed by the user 2026-12-13 against the baseline.
 TARGET_RATIO = 20
 
 
