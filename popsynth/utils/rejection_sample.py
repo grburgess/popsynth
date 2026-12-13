@@ -39,6 +39,13 @@ def rejection_sample(size, ymax, xmax, func, rng=None):
     return r_out
 
 
+def _eval(func, x):
+    """``func`` at the points ``x`` as a float64 array of x's shape; a
+    density that returns a scalar (a constant dN/dV in flat space) is
+    broadcast."""
+    return np.broadcast_to(np.asarray(func(x), dtype=np.float64), x.shape)
+
+
 def _build_envelope(func, xmax, n_bins, points_per_bin, n_refine, safety):
     """
     Piecewise-constant upper bound of ``func`` on ``n_bins`` equal bins of
@@ -50,7 +57,7 @@ def _build_envelope(func, xmax, n_bins, points_per_bin, n_refine, safety):
     width = edges[1] - edges[0]
     t = np.linspace(0.0, 1.0, points_per_bin)
     x = edges[:-1, None] + width * t[None, :]
-    y = np.asarray(func(x.ravel()), dtype=np.float64).reshape(x.shape)
+    y = _eval(func, x.ravel()).reshape(x.shape)
     best_y = y.max(axis=1)
     best_x = x[np.arange(n_bins), y.argmax(axis=1)]
     h = width / (points_per_bin - 1)
@@ -58,7 +65,7 @@ def _build_envelope(func, xmax, n_bins, points_per_bin, n_refine, safety):
         lo = np.maximum(best_x - h, edges[:-1])
         hi = np.minimum(best_x + h, edges[1:])
         xr = lo[:, None] + (hi - lo)[:, None] * t[None, :]
-        yr = np.asarray(func(xr.ravel()), dtype=np.float64).reshape(xr.shape)
+        yr = _eval(func, xr.ravel()).reshape(xr.shape)
         idx = yr.argmax(axis=1)
         better = yr[np.arange(n_bins), idx] > best_y
         best_y = np.where(better, yr[np.arange(n_bins), idx], best_y)
@@ -147,7 +154,7 @@ def envelope_rejection_sample(
             k = np.minimum(k, n_bins - 1)
             r = edges[k] + width * rng.random(n)
             u = rng.random(n)
-            f = np.asarray(func(r), dtype=np.float64)
+            f = _eval(func, r)
             env = heights[k]
             proposals += n
             if _guard:

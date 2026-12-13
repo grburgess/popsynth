@@ -2,7 +2,7 @@
 
 Run: `uv run pytest -q` (addopts include `-ra`, so skips/xfails would appear in the summary).
 
-Result: 42 passed, 0 skipped, 0 xfailed, 0 xpassed.
+The suite has no skips or xfails (checked 2026-12-13; the pass count grows as audit tests are added, so it is not recorded here).
 
 | test id | kind | reason |
 |---|---|---|
