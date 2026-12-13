@@ -990,6 +990,20 @@ class PopulationSynth(object, metaclass=ABCMeta):
         rng = np.random.default_rng(self._seed) if rng is None else rng
         self._set_rng(rng)
 
+        # a redraw must resample every auxiliary quantity, not reuse the
+        # values of the previous draw, and every selector must select anew (P5)
+        for sampler in self._auxiliary_observations.values():
+            sampler.reset()
+        if self._derived_luminosity_sampler is not None:
+            self._derived_luminosity_sampler.reset()
+        for selector in (
+            self._distance_selector,
+            self._flux_selector,
+            self._spatial_selector,
+        ):
+            if selector is not None:
+                selector.reset()
+
         if n_samples is None:
 
             # create a callback of the integrand
