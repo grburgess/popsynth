@@ -1,3 +1,56 @@
+[build-system]
+requires = ["setuptools>=61", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "popsynth"
+version = "1.1.1+py312"
+description = "A population synthesis code"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "GPL-3.0-or-later" }
+authors = [{ name = "J. Michael Burgess", email = "jmichaelburgess@gmail.com" }]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Environment :: Console",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: GNU General Public License v3 or later (GPLv3+)",
+    "Operating System :: POSIX",
+    "Programming Language :: Python :: 3",
+    "Topic :: Scientific/Engineering :: Physics",
+]
+dependencies = [
+    "numpy>=2",
+    "scipy",
+    "ipython",
+    "matplotlib",
+    "astropy",
+    "h5py",
+    "ipyvolume>=0.6.0a2",
+    "pythreejs",
+    "cython",
+    "betagen",
+    "tqdm",
+    "numba",
+    "pandas",
+    "networkx",
+    "dotmap",
+    "omegaconf",
+    "colorama",
+    "class-registry",
+    "rich",
+    "setuptools<81",
+    "ipython_genutils",
+]
+
+[project.optional-dependencies]
+dev = ["pytest", "pytest-cov", "hypothesis"]
+
+[project.urls]
+"Bug Tracker" = "https://github.com/grburgess/popsynth/issues"
+"Source Code" = "https://github.com/grburgess/popsynth"
+"Homepage" = "https://github.com/grburgess/popsynth"
+
 [tool.black]
 line-length = 80
 skip-string-normalization = true
