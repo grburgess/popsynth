@@ -6,4 +6,4 @@ The suite has no skips or xfails (checked 2026-12-13; the pass count grows as au
 
 | test id | kind | reason |
 |---|---|---|
-| none | - | - |
+| popsynth/test/test_contracts.py::test_reads_cosmogrb_population_file | conditional skip | skipped only when ~/coding/projects/cosmogrb is absent (the contract file lives there); runs on the program machine |
