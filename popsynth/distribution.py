@@ -12,10 +12,9 @@ from numpy.typing import ArrayLike
 from popsynth.utils.configuration import popsynth_config
 from popsynth.utils.logging import setup_logger
 from popsynth.utils.meta import Parameter, ParameterMeta
-from popsynth.utils.progress_bar import progress_bar
 from popsynth.utils.registry import distribution_registry
 from popsynth.utils.rng import RNGMixin
-from popsynth.utils.rejection_sample import rejection_sample
+from popsynth.utils.rejection_sample import envelope_rejection_sample
 from popsynth.utils.spherical_geometry import sample_theta_phi
 
 log = setup_logger(__name__)
@@ -339,40 +338,13 @@ class SpatialDistribution(Distribution):
 
             dNdr_norm = dNdr
 
-        # find the maximum point
-        tmp = np.linspace(
-            0.0, self.r_max, 500, dtype=np.float64
-        )  # type: ArrayLike
-        ymax = np.max(dNdr_norm(tmp))  # type: float
+        # exact accept/reject under a piecewise envelope with a
+        # violation guard (vectorised in r)
+        r_out, stats = envelope_rejection_sample(
+            size, dNdr_norm, self.r_max, rng=self.rng
+        )
 
-        # rejection sampling the distribution
-        r_out = []
-
-        # slow
-
-        if popsynth_config.show_progress:
-            for i in progress_bar(range(size), desc="Drawing distances"):
-                flag = True
-                while flag:
-
-                    # get am rvs from 0 to the max of the function
-
-                    y = self.rng.uniform(low=0, high=ymax)  # type: float
-
-                    # get an rvs from 0 to the maximum distance
-
-                    r = self.rng.uniform(low=0, high=self.r_max)  # type: float
-
-                    # compare them
-
-                    if y < dNdr_norm(r):
-                        r_out.append(r)
-                        flag = False
-        else:
-
-            r_out = rejection_sample(
-                size, ymax, self.r_max, dNdr_norm, rng=self.rng
-            )  # type: ArrayLike
+        self._sampler_stats = stats
 
         self._distances = np.array(r_out)  # type: ArrayLike
 
