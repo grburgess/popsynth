@@ -14,6 +14,7 @@ from popsynth.utils.logging import setup_logger
 from popsynth.utils.meta import Parameter, ParameterMeta
 from popsynth.utils.progress_bar import progress_bar
 from popsynth.utils.registry import distribution_registry
+from popsynth.utils.rng import RNGMixin
 from popsynth.utils.rejection_sample import rejection_sample
 from popsynth.utils.spherical_geometry import sample_theta_phi
 
@@ -25,6 +26,7 @@ class DistributionParameter(Parameter):
 
 
 class Distribution(
+    RNGMixin,
     object,
     metaclass=AutoRegister(distribution_registry, base_type=ParameterMeta),
 ):
@@ -299,7 +301,7 @@ class SpatialDistribution(Distribution):
         :returns:
 
         """
-        self._theta, self._phi = sample_theta_phi(size)
+        self._theta, self._phi = sample_theta_phi(size, rng=self.rng)
 
     def draw_distance(self, size: int, normalize: bool = False) -> None:
         """
@@ -355,11 +357,11 @@ class SpatialDistribution(Distribution):
 
                     # get am rvs from 0 to the max of the function
 
-                    y = np.random.uniform(low=0, high=ymax)  # type: float
+                    y = self.rng.uniform(low=0, high=ymax)  # type: float
 
                     # get an rvs from 0 to the maximum distance
 
-                    r = np.random.uniform(low=0, high=self.r_max)  # type: float
+                    r = self.rng.uniform(low=0, high=self.r_max)  # type: float
 
                     # compare them
 

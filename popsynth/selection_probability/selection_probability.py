@@ -7,6 +7,7 @@ from class_registry import AutoRegister
 from popsynth.utils.logging import setup_logger
 from popsynth.utils.meta import Parameter, ParameterMeta
 from popsynth.utils.registry import selection_registry
+from popsynth.utils.rng import RNGMixin
 
 log = setup_logger(__name__)
 
@@ -16,7 +17,7 @@ class SelectionParameter(Parameter):
 
 
 class SelectionProbability(
-    object, metaclass=AutoRegister(selection_registry, base_type=ParameterMeta)
+    RNGMixin, object, metaclass=AutoRegister(selection_registry, base_type=ParameterMeta)
 ):
     def __init__(
         self,

@@ -53,17 +53,13 @@ class BernoulliSelection(SelectionProbability):
             for i in progress_bar(range(size), desc=f"Selecting {self.name}"):
 
                 # see if we detect the distance
-                if stats.bernoulli.rvs(self.probability) == 1:
+                if self.rng.random() < self.probability:
 
                     self._selection[i] = 1
 
         else:
 
-            self._selection = stats.bernoulli.rvs(
-                self.probability, size=size
-            ).astype(
-                bool
-            )  # type: np.ndarray
+            self._selection = (self.rng.random(size) < self.probability)  # type: np.ndarray
 
 
 class BoxSelection(SelectionProbability):
@@ -331,9 +327,7 @@ class SoftSelection(SelectionProbability):
                 self.strength * (np.log10(values) - np.log10(self.boundary))
             )  # type: np.ndarray
 
-        self._selection = stats.bernoulli.rvs(probs, size=len(values)).astype(
-            bool
-        )
+        self._selection = self.rng.random(len(values)) < probs
 
     __all__ = [
         "UnitySelection",

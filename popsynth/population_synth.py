@@ -911,6 +911,22 @@ class PopulationSynth(object, metaclass=ABCMeta):
     def name(self) -> str:
         return self._name
 
+    def _set_rng(self, rng: np.random.Generator) -> None:
+        """Hand the Generator to every component that draws randomly."""
+        self._rng = rng
+        comps = [
+            self._spatial_distribution,
+            self._luminosity_distribution,
+            self._distance_selector,
+            self._flux_selector,
+            self._spatial_selector,
+            self._derived_luminosity_sampler,
+        ]
+        comps += list(self._auxiliary_observations.values())
+        for c in comps:
+            if c is not None:
+                c.set_rng(rng)
+
     def draw_log10_fobs(self, f, f_sigma, size=1) -> np.ndarray:
         """
         Draw the log10 of the the fluxes.
@@ -919,7 +935,7 @@ class PopulationSynth(object, metaclass=ABCMeta):
         log10_f = np.log10(f)
 
         # sample from the log distribution to keep positive fluxes
-        log10_fobs = log10_f + np.random.normal(loc=0, scale=f_sigma, size=size)
+        log10_fobs = log10_f + self._rng.normal(loc=0, scale=f_sigma, size=size)
 
         return log10_fobs
 
@@ -931,7 +947,7 @@ class PopulationSynth(object, metaclass=ABCMeta):
         log_f = np.log(f)
 
         # sample from the log distribution to keep positive fluxes
-        log_fobs = log_f + np.random.normal(loc=0, scale=f_sigma, size=size)
+        log_fobs = log_f + self._rng.normal(loc=0, scale=f_sigma, size=size)
 
         return log_fobs
 
@@ -941,6 +957,7 @@ class PopulationSynth(object, metaclass=ABCMeta):
         log10_flux_draw: bool = True,
         n_samples: Optional[int] = None,
         normalize: bool = False,
+        rng: Optional[np.random.Generator] = None,
     ) -> Population:
         """
         Draw the total survey and return a :class:`Population` object.
@@ -954,6 +971,8 @@ class PopulationSynth(object, metaclass=ABCMeta):
         :type flux_sigma: Optional[float]
         :param log10_flux_draw: if `True`, fluxes are drawn in log space
         :type log10_flux_draw: bool
+        :param rng: a Generator to draw from; default np.random.default_rng(seed)
+        :type rng: Optional[np.random.Generator]
         :return: a Population object
         :rtype: :class:`Population`
         """
@@ -968,7 +987,8 @@ class PopulationSynth(object, metaclass=ABCMeta):
 
         # set the random seed
 
-        np.random.seed(self._seed)
+        rng = np.random.default_rng(self._seed) if rng is None else rng
+        self._set_rng(rng)
 
         if n_samples is None:
 
@@ -1027,7 +1047,7 @@ class PopulationSynth(object, metaclass=ABCMeta):
             log.info(f"The volume integral is {N}")
 
             # this should be poisson distributed
-            n: int = np.random.poisson(N)
+            n: int = rng.poisson(N)
 
         else:
 

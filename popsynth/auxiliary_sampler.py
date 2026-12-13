@@ -14,6 +14,7 @@ from popsynth.utils.cosmology import cosmology
 from popsynth.utils.logging import setup_logger
 from popsynth.utils.meta import Parameter, ParameterMeta
 from popsynth.utils.registry import auxiliary_parameter_registry
+from popsynth.utils.rng import RNGMixin
 
 log = setup_logger(__name__)
 
@@ -165,6 +166,7 @@ class AuxiliaryParameter(Parameter):
 
 
 class AuxiliarySampler(
+    RNGMixin,
     object,
     metaclass=AutoRegister(
         auxiliary_parameter_registry, base_type=ParameterMeta
@@ -333,6 +335,8 @@ class AuxiliarySampler(
 
                 log.info(f"{self.name} is sampling its secondary quantities")
 
+            self._selector.set_rng(self.rng)
+
             self._selector.set_distance(self._distance)
 
             try:
@@ -360,6 +364,8 @@ class AuxiliarySampler(
                 log.debug(f"{k} will have it spatial values set")
 
                 v.set_spatial_values(self._spatial_values)
+
+                v.set_rng(self.rng)
 
                 v.draw(size=size)
 
