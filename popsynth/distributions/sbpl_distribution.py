@@ -154,7 +154,7 @@ class SmoothlyBrokenPowerLawDistribution(LuminosityDistribution):
 
     def draw_luminosity(self, size=1):
 
-        u = np.atleast_1d(np.random.uniform(size=size))
+        u = np.atleast_1d(self.rng.uniform(size=size))
 
         return sample_sbpl(
             u,

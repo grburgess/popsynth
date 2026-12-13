@@ -40,4 +40,4 @@ class LogNormalDistribution(LuminosityDistribution):
 
     def draw_luminosity(self, size=1):
 
-        return np.random.lognormal(mean=self.mu, sigma=self.tau, size=size)
+        return self.rng.lognormal(mean=self.mu, sigma=self.tau, size=size)

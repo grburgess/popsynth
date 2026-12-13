@@ -61,7 +61,7 @@ class RASampler(NonObservedAuxSampler):
 
     def true_sampler(self, size):
 
-        self._true_values = np.random.uniform(0, 2 * np.pi, size=size)
+        self._true_values = self.rng.uniform(0, 2 * np.pi, size=size)
 
 
 class DecSampler(NonObservedAuxSampler):
@@ -79,5 +79,5 @@ class DecSampler(NonObservedAuxSampler):
     def true_sampler(self, size):
 
         self._true_values = np.arccos(
-            1 - 2 * np.random.uniform(0.0, 1.0, size=size)
+            1 - 2 * self.rng.uniform(0.0, 1.0, size=size)
         )

@@ -75,7 +75,7 @@ class SpiralGalaxyDistribution(SphericalDistribution):
         theta0 = np.array([0.0, 3.141, 2.525, 5.666])  # Wainscoat 1992
         height = 0.3  # kpc
 
-        idx = np.random.randint(4, size=size)
+        idx = self.rng.integers(4, size=size)
 
         ks = k[idx]
         r0s = r0[idx]
@@ -83,7 +83,7 @@ class SpiralGalaxyDistribution(SphericalDistribution):
 
         tet = ks * np.log(self._distances / r0s) + theta0s
 
-        winklcor = np.random.uniform(0.0, 2 * np.pi, size=size)
+        winklcor = self.rng.uniform(0.0, 2 * np.pi, size=size)
 
         corrtet = winklcor * np.exp(
             -0.35 * self._distances
@@ -93,9 +93,9 @@ class SpiralGalaxyDistribution(SphericalDistribution):
 
         zpos = rd.exponential(height, size=size)
 
-        zpos *= np.random.choice([-1, 1], size=size)
+        zpos *= self.rng.choice([-1, 1], size=size)
 
-        self._distances = self._distances + np.random.normal(
+        self._distances = self._distances + self.rng.normal(
             0, scale=0.07 * np.abs(self._distances), size=size
         )
 

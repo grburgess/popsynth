@@ -45,7 +45,7 @@ class LogUniLuminiosityDistribution(LuminosityDistribution):
 
     def draw_luminosity(self, size=1):
 
-        return stats.loguniform.rvs(self.Lmin, self.Lmax, size=size)
+        return stats.loguniform.rvs(self.Lmin, self.Lmax, size=size, random_state=self.rng)
 
 
 class UniformCosmoDistribution(CosmologicalDistribution):

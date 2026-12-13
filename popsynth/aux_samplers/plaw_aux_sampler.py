@@ -37,14 +37,14 @@ class ParetoAuxSampler(AuxiliarySampler):
 
     def true_sampler(self, size: int):
 
-        self._true_values = (np.random.pareto(self.alpha, size) + 1) * self.xmin
+        self._true_values = (self.rng.pareto(self.alpha, size) + 1) * self.xmin
 
     def observation_sampler(self, size: int):
 
         if self._is_observed:
 
             self._obs_values = stats.norm.rvs(
-                loc=self._true_values, scale=self.sigma, size=size
+                random_state=self.rng, loc=self._true_values, scale=self.sigma, size=size
             )
 
         else:
@@ -85,7 +85,7 @@ class PowerLawAuxSampler(AuxiliarySampler):
     def true_sampler(self, size: int):
 
         self._true_values = _sample_power_law(
-            self.xmin, self.xmax, self.alpha, size
+            self.xmin, self.xmax, self.alpha, size, self.rng
         )
 
     def observation_sampler(self, size: int):
@@ -93,7 +93,7 @@ class PowerLawAuxSampler(AuxiliarySampler):
         if self._is_observed:
 
             self._obs_values = stats.norm.rvs(
-                loc=self._true_values, scale=self.sigma, size=size
+                random_state=self.rng, loc=self._true_values, scale=self.sigma, size=size
             )
 
         else:
@@ -137,7 +137,7 @@ class BrokenPowerLawAuxSampler(AuxiliarySampler):
 
     def true_sampler(self, size: int):
 
-        u = np.atleast_1d(np.random.uniform(size=size))
+        u = np.atleast_1d(self.rng.uniform(size=size))
 
         self._true_values = bpl(
             u, self.xmin, self.xbreak, self.xmax, self.alpha, self.beta
@@ -148,7 +148,7 @@ class BrokenPowerLawAuxSampler(AuxiliarySampler):
         if self._is_observed:
 
             self._obs_values = stats.norm.rvs(
-                loc=self._true_values, scale=self.sigma, size=size
+                random_state=self.rng, loc=self._true_values, scale=self.sigma, size=size
             )
 
         else:
@@ -157,13 +157,13 @@ class BrokenPowerLawAuxSampler(AuxiliarySampler):
 
 
 @nb.njit(fastmath=True)
-def _sample_power_law(xmin, xmax, alpha, size):
+def _sample_power_law(xmin, xmax, alpha, size, rng):
 
     out = np.empty(size)
 
     for i in range(size):
 
-        u = np.random.uniform(0, 1)
+        u = rng.uniform(0, 1)
 
         if alpha != -1.0:
 
