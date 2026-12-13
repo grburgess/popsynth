@@ -140,7 +140,8 @@ class BrokenPowerLawAuxSampler(AuxiliarySampler):
         u = np.atleast_1d(self.rng.uniform(size=size))
 
         self._true_values = sample_bpl(
-            u, self.xmin, self.xbreak, self.xmax, self.alpha, self.beta
+            u, self.xmin, self.xbreak, self.xmax, self.alpha, self.beta,
+            rng=self.rng,
         )
 
     def observation_sampler(self, size: int):
