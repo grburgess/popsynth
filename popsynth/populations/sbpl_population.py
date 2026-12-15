@@ -1,10 +1,10 @@
 from popsynth.distributions.sbpl_distribution import (
-    SmoothlyBrokenPowerLawDistribution,
-)
+    SmoothlyBrokenPowerLawDistribution, )
 from popsynth.populations.spatial_populations import ZPowerCosmoPopulation
 
 
 class SBPLZPowerCosmoPopulation(ZPowerCosmoPopulation):
+
     def __init__(
         self,
         Lambda: float,
@@ -58,9 +58,7 @@ class SBPLZPowerCosmoPopulation(ZPowerCosmoPopulation):
         :type is_rate: bool
         """
 
-        luminosity_distribution = SmoothlyBrokenPowerLawDistribution(
-            seed=seed
-        )
+        luminosity_distribution = SmoothlyBrokenPowerLawDistribution(seed=seed)
         luminosity_distribution.Lmin = Lmin
         luminosity_distribution.Lmax = Lmax
         luminosity_distribution.Lstar = Lstar

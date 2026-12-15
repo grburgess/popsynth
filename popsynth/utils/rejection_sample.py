@@ -73,9 +73,8 @@ def _mode_bound(func, a, b, n_iter):
         left = fc >= fd  # maximiser in [a, d]
         b = np.where(left, d, b)
         a = np.where(left, a, c)
-        c, d = np.where(left, b - _GOLDEN * (b - a), d), np.where(
-            left, c, a + _GOLDEN * (b - a)
-        )
+        c, d = np.where(left, b - _GOLDEN * (b - a),
+                        d), np.where(left, c, a + _GOLDEN * (b - a))
         new = np.where(left, c, d)
         fnew = _eval(func, new)
         fc, fd = np.where(left, fnew, fd), np.where(left, fc, fnew)
@@ -117,8 +116,7 @@ def _build_envelope(func, xmax, n_bins, cells_per_bin, n_golden=20):
         raise RuntimeError(
             f"envelope assumption failed: two turning points of the density "
             f"within 3 grid cells near r={x[j + 1]:.6g} "
-            f"(bin {(j + 1) // cells_per_bin}); increase n_bins"
-        )
+            f"(bin {(j + 1) // cells_per_bin}); increase n_bins")
     cell = np.maximum(g[:-1], g[1:])
     gl = np.concatenate([[-np.inf], g[:-1]])
     gr = np.concatenate([g[1:], [-np.inf]])
@@ -186,11 +184,8 @@ def envelope_rejection_sample(
     width = edges[1] - edges[0]
     if _envelope_scale is not None:
         centres = 0.5 * (edges[:-1] + edges[1:])
-        scale = (
-            _envelope_scale(centres)
-            if callable(_envelope_scale)
-            else np.asarray(_envelope_scale)
-        )
+        scale = (_envelope_scale(centres)
+                 if callable(_envelope_scale) else np.asarray(_envelope_scale))
         heights = heights * scale
 
     cdf = np.cumsum(heights)
@@ -218,8 +213,7 @@ def envelope_rejection_sample(
                 raise RuntimeError(
                     f"density exceeds the envelope in bin {b} "
                     f"[{edges[b]:.6g}, {edges[b + 1]:.6g}]: the envelope "
-                    f"assumption failed"
-                )
+                    f"assumption failed")
         acc = r[u * env < f]
         out.append(acc)
         n_acc += acc.size

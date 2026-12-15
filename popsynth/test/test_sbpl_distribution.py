@@ -42,9 +42,10 @@ def _make_distribution():
 def test_phi_normalization():
     d = _make_distribution()
 
-    val, err = integrate.quad(
-        lambda L: float(d.phi(L)), d.Lmin, d.Lmax, limit=200
-    )
+    val, err = integrate.quad(lambda L: float(d.phi(L)),
+                              d.Lmin,
+                              d.Lmax,
+                              limit=200)
 
     assert abs(val - 1.0) < 1e-8
 
@@ -59,14 +60,12 @@ def test_draws_match_analytic_cdf_ks():
     # independent, finer (200001-point) trapezoidal CDF than
     # draw_luminosity's own 20001-point tabulation grid, as an
     # ~analytic reference
-    grid = np.linspace(
-        np.log(d.Lmin / d.Lstar), np.log(d.Lmax / d.Lstar), 200_001
-    )
+    grid = np.linspace(np.log(d.Lmin / d.Lstar), np.log(d.Lmax / d.Lstar),
+                       200_001)
     ln_g = _ln_phi_shape(grid, d.alpha, d.delta, d.w) + grid
     g = np.exp(ln_g - ln_g.max())
     cdf = np.concatenate(
-        ([0.0], np.cumsum(0.5 * (g[1:] + g[:-1]) * np.diff(grid)))
-    )
+        ([0.0], np.cumsum(0.5 * (g[1:] + g[:-1]) * np.diff(grid))))
     cdf /= cdf[-1]
     x_grid_abs = grid + np.log(d.Lstar)
 

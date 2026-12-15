@@ -11,8 +11,7 @@ import scipy.stats as stats
 
 from popsynth.distributions.cosmological_distribution import ZPowerCosmoDistribution
 from popsynth.distributions.spherical_distribution import (
-    ConstantSphericalDistribution,
-)
+    ConstantSphericalDistribution, )
 from popsynth.utils.rejection_sample import envelope_rejection_sample
 
 N = 100_000
@@ -21,17 +20,25 @@ PEAK_POINTS = [2.95, 3.0, 3.05]
 
 
 class NarrowPeakDistribution(ConstantSphericalDistribution):
+
     def dNdV(self, distance):
-        return 1e-3 + np.exp(-0.5 * ((distance - PEAK) / 0.01) ** 2)
+        return 1e-3 + np.exp(-0.5 * ((distance - PEAK) / 0.01)**2)
 
 
 def density(d):
-    return lambda r: d.dNdV(r) * d.differential_volume(r) / d.time_adjustment(r)
+    return lambda r: d.dNdV(r) * d.differential_volume(r) / d.time_adjustment(r
+                                                                              )
 
 
 def _quad(f, a, b, points):
     pts = [p for p in points if a < p < b] or None
-    return integrate.quad(f, a, b, points=pts, limit=200, epsabs=0, epsrel=1e-10)[0]
+    return integrate.quad(f,
+                          a,
+                          b,
+                          points=pts,
+                          limit=200,
+                          epsabs=0,
+                          epsrel=1e-10)[0]
 
 
 def reference_cdf(f, r_max, points=()):
@@ -72,10 +79,8 @@ def _run(d, seed, points=()):
     cdf = reference_cdf(density(d), d.r_max, points)
     p = stats.kstest(d.distances, cdf).pvalue
     s = d._sampler_stats
-    print(
-        f"\n{type(d).__name__}: n={N} proposals={s['proposals']} "
-        f"violations={s['violations']} p={p:.4g}"
-    )
+    print(f"\n{type(d).__name__}: n={N} proposals={s['proposals']} "
+          f"violations={s['violations']} p={p:.4g}")
     assert p > 0.01
     assert s["violations"] == 0
     return p
@@ -115,8 +120,12 @@ def test_control_low_envelope_is_detected():
     # envelope forced to 30 % of its height around the peak, raise off
     scale = lambda c: np.where(np.abs(c - PEAK) < 0.05, 0.3, 1.0)
     x, _ = envelope_rejection_sample(
-        N, f, d.r_max, rng=np.random.default_rng(14),
-        _envelope_scale=scale, _raise_on_violation=False,
+        N,
+        f,
+        d.r_max,
+        rng=np.random.default_rng(14),
+        _envelope_scale=scale,
+        _raise_on_violation=False,
     )
     p = stats.kstest(x, reference_cdf(f, d.r_max, PEAK_POINTS)).pvalue
     print(f"\ncontrol (low envelope, raise off): n={N} p={p:.4g}")
@@ -127,9 +136,11 @@ def test_violation_raises():
     d, f = _peak_density()
     scale = lambda c: np.where(np.abs(c - PEAK) < 0.05, 0.3, 1.0)
     with pytest.raises(RuntimeError, match="exceeds the envelope in bin"):
-        envelope_rejection_sample(
-            N, f, d.r_max, rng=np.random.default_rng(14), _envelope_scale=scale
-        )
+        envelope_rejection_sample(N,
+                                  f,
+                                  d.r_max,
+                                  rng=np.random.default_rng(14),
+                                  _envelope_scale=scale)
 
 
 def test_assumption_check_raises():

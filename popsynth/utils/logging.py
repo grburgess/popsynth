@@ -62,14 +62,13 @@ _console_formatter = logging.Formatter(
     datefmt="%H:%M:%S",
 )
 
-
 mytheme = Theme().read(get_path_of_data_file("log_theme.ini"))
 console = Console(theme=mytheme)
 
-
-popsynth_console_log_handler = RichHandler(
-    level="INFO", rich_tracebacks=True, markup=True, console=console
-)
+popsynth_console_log_handler = RichHandler(level="INFO",
+                                           rich_tracebacks=True,
+                                           markup=True,
+                                           console=console)
 popsynth_console_log_handler.setFormatter(_console_formatter)
 popsynth_console_log_handler.setLevel(popsynth_config.logging.console.level)
 

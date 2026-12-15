@@ -4,8 +4,7 @@ import pytest
 import popsynth
 from popsynth.aux_samplers.normal_aux_sampler import NormalAuxSampler
 from popsynth.aux_samplers.trunc_normal_aux_sampler import (
-    TruncatedNormalAuxSampler,
-)
+    TruncatedNormalAuxSampler, )
 
 popsynth.silence_progress_bars()
 
@@ -25,9 +24,9 @@ def _arrays(obj, prefix="", seen=None):
         items = [(str(k), v) for k, v in obj.items()]
     elif isinstance(obj, (list, tuple)):
         items = [(str(i), v) for i, v in enumerate(obj)]
-    elif hasattr(obj, "__dict__") and not isinstance(
-        obj, (type, np.random.Generator)
-    ):
+    elif hasattr(obj,
+                 "__dict__") and not isinstance(obj,
+                                                (type, np.random.Generator)):
         items = list(vars(obj).items())
     else:
         return
@@ -39,8 +38,7 @@ def _arrays(obj, prefix="", seen=None):
 
 def _pareto(seed):
     pop = popsynth.populations.ParetoHomogeneousSphericalPopulation(
-        Lambda=0.25, Lmin=1.0, alpha=2.0, seed=seed
-    )
+        Lambda=0.25, Lmin=1.0, alpha=2.0, seed=seed)
     aux = NormalAuxSampler("x", observed=True)
     aux.mu, aux.tau, aux.sigma = 0, 1, 0.1
     pop.add_observed_quantity(aux)
@@ -52,8 +50,15 @@ def _pareto(seed):
 
 def _bpl(seed):
     pop = popsynth.populations.BPLZPowerCosmoPopulation(
-        Lambda=5.0, delta=0.1, Lmin=10.0, alpha=-0.5, Lbreak=100, beta=-2.0,
-        Lmax=1000.0, r_max=5, seed=seed,
+        Lambda=5.0,
+        delta=0.1,
+        Lmin=10.0,
+        alpha=-0.5,
+        Lbreak=100,
+        beta=-2.0,
+        Lmax=1000.0,
+        r_max=5,
+        seed=seed,
     )
     aux = NormalAuxSampler("x", observed=False)
     aux.mu, aux.tau, aux.sigma = 0, 1, 0.1
@@ -68,9 +73,12 @@ def _bpl(seed):
 
 
 def _schechter(seed):
-    pop = popsynth.populations.SchechterZPowerCosmoPopulation(
-        Lambda=5.0, delta=0.1, Lmin=10.0, alpha=1.5, r_max=5, seed=seed
-    )
+    pop = popsynth.populations.SchechterZPowerCosmoPopulation(Lambda=5.0,
+                                                              delta=0.1,
+                                                              Lmin=10.0,
+                                                              alpha=1.5,
+                                                              r_max=5,
+                                                              seed=seed)
     aux = TruncatedNormalAuxSampler("x", observed=True)
     aux.mu, aux.tau, aux.lower, aux.upper, aux.sigma = 0, 1, -1, 1, 0.1
     pop.add_observed_quantity(aux)
@@ -108,7 +116,9 @@ def test_same_seed_bit_identical(factory):
     print("detected fraction", s1.selection.sum() / s1.selection.size)
     assert len(arrays) >= 8
     assert any("selection" in k for k in arrays)
-    assert any(k.startswith("_auxiliary") or "x" in k.split(".") or "auxiliary" in k for k in arrays)
+    assert any(
+        k.startswith("_auxiliary") or "x" in k.split(".") or "auxiliary" in k
+        for k in arrays)
     frac = s1.selection.sum() / s1.selection.size
     assert 0.1 <= frac <= 0.9
 

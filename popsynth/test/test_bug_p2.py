@@ -18,8 +18,7 @@ import numpy as np
 import scipy.integrate as integrate
 
 from popsynth.distributions.spherical_distribution import (
-    ConstantSphericalDistribution,
-)
+    ConstantSphericalDistribution, )
 
 PEAK = 3.0
 SIGMA = 0.01
@@ -30,15 +29,20 @@ SEED = 2024
 
 
 class NarrowPeakDistribution(ConstantSphericalDistribution):
+
     def dNdV(self, distance):
-        return 1e-3 + np.exp(-0.5 * ((distance - PEAK) / SIGMA) ** 2)
+        return 1e-3 + np.exp(-0.5 * ((distance - PEAK) / SIGMA)**2)
 
 
 def _quad(f, a, b):
     pts = [p for p in (PEAK - 5 * SIGMA, PEAK, PEAK + 5 * SIGMA) if a < p < b]
-    return integrate.quad(
-        f, a, b, points=pts or None, limit=200, epsabs=0, epsrel=1e-10
-    )[0]
+    return integrate.quad(f,
+                          a,
+                          b,
+                          points=pts or None,
+                          limit=200,
+                          epsabs=0,
+                          epsrel=1e-10)[0]
 
 
 def test_narrow_peak_core_count():
@@ -63,6 +67,5 @@ def test_narrow_peak_core_count():
     print(
         f"\nP2 core count: n={N} W={W} expected={N * p:.1f} "
         f"(old ceiling would give {N * p_old:.1f}, shift {shift_old:.2f} sigma) "
-        f"observed={k} z={z:.2f}"
-    )
+        f"observed={k} z={z:.2f}")
     assert abs(z) < 4

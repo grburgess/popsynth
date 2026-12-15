@@ -64,7 +64,9 @@ def main():
     ratio = BASELINE_SECONDS / median
     print(f"median: {median:.3f} s")
     print(f"BASELINE_SECONDS: {BASELINE_SECONDS}")
-    print(f"ratio = BASELINE_SECONDS / median = {ratio:.2f} (target >= {TARGET_RATIO})")
+    print(
+        f"ratio = BASELINE_SECONDS / median = {ratio:.2f} (target >= {TARGET_RATIO})"
+    )
     sys.exit(0 if ratio >= TARGET_RATIO else 1)
 
 

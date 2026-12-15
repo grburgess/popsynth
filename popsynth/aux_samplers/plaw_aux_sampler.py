@@ -43,9 +43,10 @@ class ParetoAuxSampler(AuxiliarySampler):
 
         if self._is_observed:
 
-            self._obs_values = stats.norm.rvs(
-                random_state=self.rng, loc=self._true_values, scale=self.sigma, size=size
-            )
+            self._obs_values = stats.norm.rvs(random_state=self.rng,
+                                              loc=self._true_values,
+                                              scale=self.sigma,
+                                              size=size)
 
         else:
 
@@ -84,17 +85,17 @@ class PowerLawAuxSampler(AuxiliarySampler):
 
     def true_sampler(self, size: int):
 
-        self._true_values = _sample_power_law(
-            self.xmin, self.xmax, self.alpha, size, self.rng
-        )
+        self._true_values = _sample_power_law(self.xmin, self.xmax, self.alpha,
+                                              size, self.rng)
 
     def observation_sampler(self, size: int):
 
         if self._is_observed:
 
-            self._obs_values = stats.norm.rvs(
-                random_state=self.rng, loc=self._true_values, scale=self.sigma, size=size
-            )
+            self._obs_values = stats.norm.rvs(random_state=self.rng,
+                                              loc=self._true_values,
+                                              scale=self.sigma,
+                                              size=size)
 
         else:
 
@@ -139,7 +140,12 @@ class BrokenPowerLawAuxSampler(AuxiliarySampler):
         u = np.atleast_1d(self.rng.uniform(size=size))
 
         self._true_values = sample_bpl(
-            u, self.xmin, self.xbreak, self.xmax, self.alpha, self.beta,
+            u,
+            self.xmin,
+            self.xbreak,
+            self.xmax,
+            self.alpha,
+            self.beta,
             rng=self.rng,
         )
 
@@ -147,9 +153,10 @@ class BrokenPowerLawAuxSampler(AuxiliarySampler):
 
         if self._is_observed:
 
-            self._obs_values = stats.norm.rvs(
-                random_state=self.rng, loc=self._true_values, scale=self.sigma, size=size
-            )
+            self._obs_values = stats.norm.rvs(random_state=self.rng,
+                                              loc=self._true_values,
+                                              scale=self.sigma,
+                                              size=size)
 
         else:
 

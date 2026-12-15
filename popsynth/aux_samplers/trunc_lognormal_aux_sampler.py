@@ -60,8 +60,7 @@ class TruncatedLogNormalAuxSampler(AuxiliarySampler):
                 scale=self.tau,
                 size=size,
                 random_state=self.rng,
-            )
-        )
+            ))
 
         assert np.all(self._true_values >= self.lower)
         assert np.all(self._true_values <= self.upper)
@@ -70,9 +69,10 @@ class TruncatedLogNormalAuxSampler(AuxiliarySampler):
 
         if self._is_observed:
 
-            self._obs_values = stats.norm.rvs(
-                loc=self._true_values, scale=self.sigma, size=size, random_state=self.rng
-            )
+            self._obs_values = stats.norm.rvs(loc=self._true_values,
+                                              scale=self.sigma,
+                                              size=size,
+                                              random_state=self.rng)
 
         else:
 
@@ -136,8 +136,7 @@ class TruncatedLog10NormalAuxSampler(AuxiliarySampler):
                 scale=self.tau,
                 size=size,
                 random_state=self.rng,
-            )
-        )
+            ))
 
         assert np.all(self._true_values >= self.lower)
         assert np.all(self._true_values <= self.upper)
@@ -146,9 +145,10 @@ class TruncatedLog10NormalAuxSampler(AuxiliarySampler):
 
         if self._is_observed:
 
-            self._obs_values = stats.norm.rvs(
-                loc=self._true_values, scale=self.sigma, size=size, random_state=self.rng
-            )
+            self._obs_values = stats.norm.rvs(loc=self._true_values,
+                                              scale=self.sigma,
+                                              size=size,
+                                              random_state=self.rng)
 
         else:
 

@@ -78,8 +78,7 @@ def sample_sbpl(u, Lmin, Lmax, Lstar, alpha, delta, w, n_grid=_N_GRID):
     g = np.exp(ln_g - ln_g.max())
 
     cdf = np.concatenate(
-        ([0.0], np.cumsum(0.5 * (g[1:] + g[:-1]) * np.diff(x_grid)))
-    )
+        ([0.0], np.cumsum(0.5 * (g[1:] + g[:-1]) * np.diff(x_grid))))
     cdf /= cdf[-1]
 
     x_samples = np.interp(u, cdf, x_grid)
@@ -135,22 +134,17 @@ class SmoothlyBrokenPowerLawDistribution(LuminosityDistribution):
         lf_form += r"\,\mathrm{softplus}(x/w) + \mathrm{const},"
         lf_form += r"\ x = \ln(L/L_\star)"
 
-        super(SmoothlyBrokenPowerLawDistribution, self).__init__(
-            seed=seed, name=name, form=lf_form
-        )
+        super(SmoothlyBrokenPowerLawDistribution, self).__init__(seed=seed,
+                                                                 name=name,
+                                                                 form=lf_form)
 
     def phi(self, L):
 
-        C = sbpl_normalization(
-            self.Lmin, self.Lmax, self.Lstar, self.alpha, self.delta, self.w
-        )
+        C = sbpl_normalization(self.Lmin, self.Lmax, self.Lstar, self.alpha,
+                               self.delta, self.w)
 
-        return (
-            sbpl_phi_unnormalized(
-                L, self.Lstar, self.alpha, self.delta, self.w
-            )
-            / C
-        )
+        return (sbpl_phi_unnormalized(L, self.Lstar, self.alpha, self.delta,
+                                      self.w) / C)
 
     def draw_luminosity(self, size=1):
 

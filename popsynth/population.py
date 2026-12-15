@@ -131,8 +131,7 @@ class Population(object):
         self._phi: SimulatedVariable = SimulatedVariable(phi, phi, selection)
 
         assert len(known_distances) + len(unknown_distance_idx) == np.sum(
-            selection
-        ), "the distances are not the correct size"
+            selection), "the distances are not the correct size"
 
         # fluxes
 

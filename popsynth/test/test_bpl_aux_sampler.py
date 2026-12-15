@@ -21,17 +21,19 @@ def test_bpl_aux_sampler_is_seeded():
 def test_bpl_aux_sampler_follows_the_density():
     x = _draw(5)
     assert np.all((x >= XMIN) & (x <= XMAX))
+
     # continuous broken power law: x**a1 below the break, xb**(a1-a2) x**a2 above
     def piece(lo, hi, a):
-        return (hi ** (a + 1) - lo ** (a + 1)) / (a + 1)
+        return (hi**(a + 1) - lo**(a + 1)) / (a + 1)
 
     lower = piece(XMIN, XBREAK, ALPHA)
-    upper = XBREAK ** (ALPHA - BETA) * piece(XBREAK, XMAX, BETA)
+    upper = XBREAK**(ALPHA - BETA) * piece(XBREAK, XMAX, BETA)
 
     def cdf(v):
         v = np.asarray(v)
         below = piece(XMIN, np.minimum(v, XBREAK), ALPHA)
-        above = XBREAK ** (ALPHA - BETA) * piece(XBREAK, np.maximum(v, XBREAK), BETA)
+        above = XBREAK**(ALPHA - BETA) * piece(XBREAK, np.maximum(v, XBREAK),
+                                               BETA)
         return (below + above) / (lower + upper)
 
     assert stats.kstest(x, cdf).pvalue > 1e-3

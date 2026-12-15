@@ -25,9 +25,9 @@ class DistributionParameter(Parameter):
 
 
 class Distribution(
-    RNGMixin,
-    object,
-    metaclass=AutoRegister(distribution_registry, base_type=ParameterMeta),
+        RNGMixin,
+        object,
+        metaclass=AutoRegister(distribution_registry, base_type=ParameterMeta),
 ):
     _distribution_name = "Distribution"
 
@@ -337,9 +337,10 @@ class SpatialDistribution(Distribution):
 
         # exact accept/reject under a piecewise envelope that provably
         # bounds dN/dr (vectorised in r); see docs/audit/sampler.md
-        r_out, stats = envelope_rejection_sample(
-            size, dNdr_norm, self.r_max, rng=self.rng
-        )
+        r_out, stats = envelope_rejection_sample(size,
+                                                 dNdr_norm,
+                                                 self.r_max,
+                                                 rng=self.rng)
 
         self._sampler_stats = stats
 

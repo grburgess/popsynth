@@ -8,9 +8,9 @@ from popsynth.aux_samplers.trunc_lognormal_aux_sampler import (
 
 
 @pytest.mark.parametrize(
-    "cls", [TruncatedLogNormalAuxSampler, TruncatedLog10NormalAuxSampler]
-)
+    "cls", [TruncatedLogNormalAuxSampler, TruncatedLog10NormalAuxSampler])
 def test_truncated_samplers_bounded_and_seeded(cls):
+
     def draw():
         s = cls("t", observed=True)
         s.mu, s.tau, s.lower, s.upper, s.sigma = 0.0, 1.0, 0.5, 3.0, 0.1

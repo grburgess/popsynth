@@ -916,7 +916,8 @@ class PopulationSynth(object, metaclass=ABCMeta):
         log10_f = np.log10(f)
 
         # sample from the log distribution to keep positive fluxes
-        log10_fobs = log10_f + self._rng.normal(loc=0, scale=f_sigma, size=size)
+        log10_fobs = log10_f + self._rng.normal(
+            loc=0, scale=f_sigma, size=size)
 
         return log10_fobs
 
@@ -977,9 +978,9 @@ class PopulationSynth(object, metaclass=ABCMeta):
         if self._derived_luminosity_sampler is not None:
             self._derived_luminosity_sampler.reset()
         for selector in (
-            self._distance_selector,
-            self._flux_selector,
-            self._spatial_selector,
+                self._distance_selector,
+                self._flux_selector,
+                self._spatial_selector,
         ):
             if selector is not None:
                 selector.reset()

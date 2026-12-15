@@ -9,9 +9,10 @@ from popsynth.aux_samplers.normal_aux_sampler import NormalAuxSampler
 
 
 def _pop_gen(seed=1234):
-    pg = popsynth.populations.ParetoHomogeneousSphericalPopulation(
-        Lambda=0.25, Lmin=1.0, alpha=2.0, seed=seed
-    )
+    pg = popsynth.populations.ParetoHomogeneousSphericalPopulation(Lambda=0.25,
+                                                                   Lmin=1.0,
+                                                                   alpha=2.0,
+                                                                   seed=seed)
     aux = NormalAuxSampler("x", observed=True)
     aux.mu = 0.0
     aux.tau = 1.0
@@ -39,9 +40,8 @@ def test_redraw_same_seed_is_identical():
     a = pg.draw_survey(flux_sigma=0.1)
     b = pg.draw_survey(flux_sigma=0.1)
     for name in ("distances", "luminosities", "fluxes", "selection"):
-        assert np.array_equal(
-            np.asarray(getattr(a, name)), np.asarray(getattr(b, name))
-        ), name
+        assert np.array_equal(np.asarray(getattr(a, name)),
+                              np.asarray(getattr(b, name))), name
     assert np.array_equal(
         np.asarray(a.x),
         np.asarray(b.x),

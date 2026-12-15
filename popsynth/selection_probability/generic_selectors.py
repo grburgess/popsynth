@@ -58,7 +58,8 @@ class BernoulliSelection(SelectionProbability):
 
         else:
 
-            self._selection = (self.rng.random(size) < self.probability)  # type: np.ndarray
+            self._selection = (self.rng.random(size)
+                               < self.probability)  # type: np.ndarray
 
 
 class BoxSelection(SelectionProbability):

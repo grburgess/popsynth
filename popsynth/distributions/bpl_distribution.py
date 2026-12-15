@@ -46,16 +46,14 @@ class BPLDistribution(LuminosityDistribution):
 
     def phi(self, L):
 
-        f = lambda ll: bpl(
-            ll, self.Lmin, self.Lbreak, self.Lmax, self.alpha, self.beta
-        )
+        f = lambda ll: bpl(ll, self.Lmin, self.Lbreak, self.Lmax, self.alpha,
+                           self.beta)
 
         # quad requires a python scalar; bpl() always returns an array
         # (numpy>=2 no longer implicitly converts a 1-element array to a
         # scalar for scipy.integrate.quad).
-        integrand = integrate.quad(
-            lambda ll: f(ll).item(), self.Lmin, self.Lmax
-        )[0]
+        integrand = integrate.quad(lambda ll: f(ll).item(), self.Lmin,
+                                   self.Lmax)[0]
 
         # normalize
         _, _, total = integrate_pl(self.Lmin, self.Lbreak, self.Lmax,
@@ -70,7 +68,12 @@ class BPLDistribution(LuminosityDistribution):
         u = np.atleast_1d(self.rng.uniform(size=size))
 
         return sample_bpl(
-            u, self.Lmin, self.Lbreak, self.Lmax, self.alpha, self.beta,
+            u,
+            self.Lmin,
+            self.Lbreak,
+            self.Lmax,
+            self.alpha,
+            self.beta,
             rng=self.rng,
         )
 

@@ -9,11 +9,16 @@ import pytest
 
 import popsynth
 
-COSMOGRB_POP = Path.home() / "coding/projects/cosmogrb/cosmogrb/data/test_grb_pop.h5"
-NAMED = ["ra", "dec", "distances", "duration", "ep", "alpha", "trise", "tdecay", "tau"]
+COSMOGRB_POP = Path.home(
+) / "coding/projects/cosmogrb/cosmogrb/data/test_grb_pop.h5"
+NAMED = [
+    "ra", "dec", "distances", "duration", "ep", "alpha", "trise", "tdecay",
+    "tau"
+]
 
 
-@pytest.mark.skipif(not COSMOGRB_POP.exists(), reason="cosmogrb checkout not present")
+@pytest.mark.skipif(not COSMOGRB_POP.exists(),
+                    reason="cosmogrb checkout not present")
 def test_reads_cosmogrb_population_file():
     pop = popsynth.Population.from_file(str(COSMOGRB_POP))
     sub = pop.to_sub_population()
@@ -22,9 +27,9 @@ def test_reads_cosmogrb_population_file():
     assert n > 0
     for name in NAMED:
         values = np.asarray(getattr(sub, name))
-        assert values.shape == (n,), name
+        assert values.shape == (n, ), name
         assert np.all(np.isfinite(values)), name
     latent = np.asarray(sub.fluxes.latent)
-    assert latent.shape == (n,)
+    assert latent.shape == (n, )
     assert np.all(latent > 0)
     assert pop.selection is not None

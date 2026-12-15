@@ -168,11 +168,10 @@ class AuxiliaryParameter(Parameter):
 
 
 class AuxiliarySampler(
-    RNGMixin,
-    object,
-    metaclass=AutoRegister(
-        auxiliary_parameter_registry, base_type=ParameterMeta
-    ),
+        RNGMixin,
+        object,
+        metaclass=AutoRegister(auxiliary_parameter_registry,
+                               base_type=ParameterMeta),
 ):
 
     def __init__(
