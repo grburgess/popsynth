@@ -39,7 +39,7 @@ dependencies = [
     "colorama",
     "phx-class-registry",
     "rich",
-    "setuptools<81",
+    "setuptools<85",
     "ipython_genutils",
     # ipyvolume imports six without declaring it (class-registry used to pull it in)
     "six",
