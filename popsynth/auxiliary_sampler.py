@@ -3,7 +3,7 @@ from typing import Any, Dict, List, Optional
 
 import numpy as np
 import pandas as pd
-from class_registry import AutoRegister
+from class_registry.auto_register import AutoRegister
 from dotmap import DotMap
 from IPython.display import Markdown, Math, display
 from numpy.typing import ArrayLike
@@ -22,6 +22,7 @@ SamplerDict = Dict[str, Dict[str, ArrayLike]]
 
 
 class SecondaryContainer(object):
+
     def __init__(
         self,
         name: str,
@@ -121,6 +122,7 @@ class SecondaryContainer(object):
 
 
 class SecondaryStorage(DotMap):
+
     def __init__(self):
         """
         A container for secondary samplers
@@ -172,6 +174,7 @@ class AuxiliarySampler(
         auxiliary_parameter_registry, base_type=ParameterMeta
     ),
 ):
+
     def __init__(
         self,
         name: str,
@@ -270,7 +273,8 @@ class AuxiliarySampler(
         self._dec = value.dec
         self._spatial_values = value
 
-    def set_selection_probability(self, selector: SelectionProbability) -> None:
+    def set_selection_probability(self,
+                                  selector: SelectionProbability) -> None:
         """
         Set a selection probabilty for this sampler.
 
@@ -389,12 +393,12 @@ class AuxiliarySampler(
             self._selector.set_observed_value(self._obs_values)
 
             # check to make sure we sampled!
-            assert (
-                self.true_values is not None and len(self.true_values) == size
-            ), f"{self.name} likely has a bad true_sampler function"
-            assert (
-                self.obs_values is not None and len(self.obs_values) == size
-            ), f"{self.name} likely has a observation_sampler function"
+            assert (self.true_values is not None
+                    and len(self.true_values) == size
+                    ), f"{self.name} likely has a bad true_sampler function"
+            assert (self.obs_values is not None
+                    and len(self.obs_values) == size
+                    ), f"{self.name} likely has a observation_sampler function"
 
             # now apply the selection to yourself
             # if there is nothing coded, it will be
@@ -437,7 +441,8 @@ class AuxiliarySampler(
 
         else:
 
-            log.debug(f"{self.name} is not reseting as it has not been sampled")
+            log.debug(
+                f"{self.name} is not reseting as it has not been sampled")
 
         for k, v in self._secondary_samplers.items():
 
@@ -492,8 +497,7 @@ class AuxiliarySampler(
                         self._graph.add_edge(spatial_distribution.name, k)
 
                 recursive_secondaries += v.get_secondary_properties(
-                    graph, k, spatial_distribution
-                )
+                    graph, k, spatial_distribution)
 
         # add our own on
 
@@ -504,8 +508,7 @@ class AuxiliarySampler(
                 self._obs_values,
                 self._selector,
                 self.probability,
-            )
-        )
+            ))
 
         return recursive_secondaries
 
@@ -530,8 +533,7 @@ class AuxiliarySampler(
 
             for k, v in self._secondary_samplers.items():
                 recursive_secondaries = v.get_secondary_objects(
-                    recursive_secondaries
-                )  # type: SamplerDict
+                    recursive_secondaries)  # type: SamplerDict
 
         # add our own on
 
@@ -725,6 +727,7 @@ class AuxiliarySampler(
 
 
 class NonObservedAuxSampler(AuxiliarySampler):
+
     def __init__(
         self,
         name: str,
@@ -741,6 +744,7 @@ class NonObservedAuxSampler(AuxiliarySampler):
 
 
 class DerivedLumAuxSampler(AuxiliarySampler):
+
     def __init__(self, name: str, uses_distance: bool = False):
         """
         Base class for generating luminosity from other properties.
@@ -751,9 +755,9 @@ class DerivedLumAuxSampler(AuxiliarySampler):
         :type uses_distance: bool
         """
 
-        super(DerivedLumAuxSampler, self).__init__(
-            name, observed=False, uses_distance=uses_distance
-        )
+        super(DerivedLumAuxSampler, self).__init__(name,
+                                                   observed=False,
+                                                   uses_distance=uses_distance)
 
     @abc.abstractmethod
     def compute_luminosity(self):

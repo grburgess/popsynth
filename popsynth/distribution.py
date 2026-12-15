@@ -5,7 +5,7 @@ from typing import Dict, Optional, Union
 import numpy as np
 import pandas as pd
 import scipy.integrate as integrate
-from class_registry import AutoRegister
+from class_registry.auto_register import AutoRegister
 from IPython.display import Markdown, Math, display
 from numpy.typing import ArrayLike
 
@@ -179,9 +179,9 @@ class SpatialDistribution(Distribution):
         self._theta = None
         self._phi = None
 
-        super(SpatialDistribution, self).__init__(
-            name=name, seed=seed, form=form
-        )
+        super(SpatialDistribution, self).__init__(name=name,
+                                                  seed=seed,
+                                                  form=form)
 
     @abc.abstractmethod
     def differential_volume(self, distance):
@@ -311,11 +311,8 @@ class SpatialDistribution(Distribution):
         """
 
         # create a callback for the sampler
-        dNdr = (
-            lambda r: self.dNdV(r)
-            * self.differential_volume(r)
-            / self.time_adjustment(r)
-        )
+        dNdr = (lambda r: self.dNdV(r) * self.differential_volume(r) / self.
+                time_adjustment(r))
 
         if normalize:
 

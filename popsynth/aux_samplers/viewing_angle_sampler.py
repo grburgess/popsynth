@@ -19,9 +19,7 @@ class ViewingAngleSampler(NonObservedAuxSampler):
         :type max_angle: :class:`AuxiliaryParameter`
         """
 
-        super(ViewingAngleSampler, self).__init__(
-            name="va",
-        )
+        super(ViewingAngleSampler, self).__init__(name="va", )
 
     def true_sampler(self, size: int) -> None:
         """
@@ -39,6 +37,5 @@ class ViewingAngleSampler(NonObservedAuxSampler):
 
     def _compute_probability(self):
 
-        return np.sin(self._true_values) / (
-            1 - np.cos(np.deg2rad(self.max_angle))
-        )
+        return np.sin(
+            self._true_values) / (1 - np.cos(np.deg2rad(self.max_angle)))

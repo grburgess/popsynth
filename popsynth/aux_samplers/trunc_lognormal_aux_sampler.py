@@ -37,7 +37,8 @@ class TruncatedLogNormalAuxSampler(AuxiliarySampler):
             is `True`
         :type sigma: :class:`AuxiliaryParameter`
         """
-        super(TruncatedLogNormalAuxSampler, self).__init__(name=name, observed=observed)
+        super(TruncatedLogNormalAuxSampler, self).__init__(name=name,
+                                                           observed=observed)
 
     def true_sampler(self, size: int):
 
@@ -111,14 +112,13 @@ class TruncatedLog10NormalAuxSampler(AuxiliarySampler):
             is `True`
         :type sigma: :class:`AuxiliaryParameter`
         """
-        super(TruncatedLog10NormalAuxSampler, self).__init__(
-            name=name, observed=observed
-        )
+        super(TruncatedLog10NormalAuxSampler, self).__init__(name=name,
+                                                             observed=observed)
 
     def true_sampler(self, size: int):
 
         if self.lower == 0:
-            a = stats.norm.ppf(1e-5,loc=self.mu,scale=self.tau)
+            a = stats.norm.ppf(1e-5, loc=self.mu, scale=self.tau)
         else:
             a = np.log10(self.lower)
 
@@ -128,7 +128,8 @@ class TruncatedLog10NormalAuxSampler(AuxiliarySampler):
         upper = (b - self.mu) / self.tau
 
         self._true_values = np.power(
-            10, stats.truncnorm.rvs(
+            10,
+            stats.truncnorm.rvs(
                 lower,
                 upper,
                 loc=self.mu,

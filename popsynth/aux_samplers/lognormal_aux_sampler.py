@@ -77,9 +77,8 @@ class Log10NormalAuxSampler(AuxiliarySampler):
             is `True`
         :type sigma: :class:`AuxiliaryParameter`
         """
-        super(Log10NormalAuxSampler, self).__init__(
-            name=name, observed=observed
-        )
+        super(Log10NormalAuxSampler, self).__init__(name=name,
+                                                    observed=observed)
 
     def true_sampler(self, size: int):
 

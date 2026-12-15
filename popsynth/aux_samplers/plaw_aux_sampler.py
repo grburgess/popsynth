@@ -131,9 +131,8 @@ class BrokenPowerLawAuxSampler(AuxiliarySampler):
         :type sigma: :class:`AuxiliaryParameter`
         """
 
-        super(BrokenPowerLawAuxSampler, self).__init__(
-            name=name, observed=observed
-        )
+        super(BrokenPowerLawAuxSampler, self).__init__(name=name,
+                                                       observed=observed)
 
     def true_sampler(self, size: int):
 
@@ -169,8 +168,8 @@ def _sample_power_law(xmin, xmax, alpha, size, rng):
         if alpha != -1.0:
 
             x = np.power(
-                (np.power(xmax, alpha + 1) - np.power(xmin, alpha + 1)) * u
-                + np.power(xmin, alpha + 1),
+                (np.power(xmax, alpha + 1) - np.power(xmin, alpha + 1)) * u +
+                np.power(xmin, alpha + 1),
                 1.0 / (alpha + 1.0),
             )
 

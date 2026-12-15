@@ -38,9 +38,8 @@ class TruncatedNormalAuxSampler(AuxiliarySampler):
         :type sigma: :class:`AuxiliaryParameter`
         """
 
-        super(TruncatedNormalAuxSampler, self).__init__(
-            name=name, observed=observed
-        )
+        super(TruncatedNormalAuxSampler, self).__init__(name=name,
+                                                        observed=observed)
 
     def true_sampler(self, size):
 
