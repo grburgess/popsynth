@@ -37,10 +37,12 @@ dependencies = [
     "dotmap",
     "omegaconf",
     "colorama",
-    "class-registry",
+    "phx-class-registry",
     "rich",
     "setuptools<81",
     "ipython_genutils",
+    # ipyvolume imports six without declaring it (class-registry used to pull it in)
+    "six",
 ]
 
 [project.optional-dependencies]

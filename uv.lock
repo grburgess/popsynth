@@ -361,18 +361,6 @@ wheels = [
 ]
 
 [[package]]
-name = "class-registry"
-version = "2.1.2"
-source = { registry = "https://pypi.org/simple" }
-dependencies = [
-    { name = "six" },
-]
-sdist = { url = "https://files.pythonhosted.org/packages/77/12/9588e71126438abdf10d3cec4ff4257eedaf6bc9b9637ab001d138d74085/class-registry-2.1.2.tar.gz", hash = "sha256:678bdb0322566c07a4d8905140d364bd34a73baf46bf7580fc2e06fa994d4e7e", size = 15277, upload-time = "2017-12-30T23:34:29.393Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/05/ca/3723cb3a74a23fe77c88f29fe06fed202acc398763d36b6721dc2883bbd4/class_registry-2.1.2-py2.py3-none-any.whl", hash = "sha256:cfb855514753e2edfe8d88b14a6e449820682fe0983efe61b83df28b688b3e5a", size = 12875, upload-time = "2017-12-30T23:34:28.504Z" },
-]
-
-[[package]]
 name = "colorama"
 version = "0.4.6"
 source = { registry = "https://pypi.org/simple" }
@@ -2537,6 +2525,52 @@ wheels = [
 ]
 
 [[package]]
+name = "phx-class-registry"
+version = "5.1.0"
+source = { registry = "https://pypi.org/simple" }
+resolution-markers = [
+    "python_full_version < '3.11'",
+]
+sdist = { url = "https://files.pythonhosted.org/packages/b2/ee/078e5031989a922e5b2b6a27e9497fd12d09ffb77bf01cc1f0f6f1ebb1d1/phx_class_registry-5.1.0.tar.gz", hash = "sha256:63b8889eff0ddae67d4390f066abb9cf5fd14dfff183a0696968219260b7cbd0", size = 33240, upload-time = "2024-10-16T21:24:04.477Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/2e/f1/9bcf6eaf50d7a8e051d4e373c76dcb24b3e6d828159b059edbfff299f8ad/phx_class_registry-5.1.0-py3-none-any.whl", hash = "sha256:a42eecc7672f23cc30229b3fbc6585451c9341c29610d146cfb48f2cb97757f3", size = 15712, upload-time = "2024-10-16T21:24:02.024Z" },
+]
+
+[[package]]
+name = "phx-class-registry"
+version = "5.1.1"
+source = { registry = "https://pypi.org/simple" }
+resolution-markers = [
+    "python_full_version == '3.11.*' and sys_platform == 'win32'",
+    "python_full_version == '3.11.*' and sys_platform == 'emscripten'",
+    "python_full_version == '3.11.*' and sys_platform != 'emscripten' and sys_platform != 'win32'",
+]
+sdist = { url = "https://files.pythonhosted.org/packages/ad/e1/4038dc8b09e66b1f850913c05fe1c039f8d9c0ef61347af37c75bbe77e3f/phx_class_registry-5.1.1.tar.gz", hash = "sha256:06c9af198b846a7530406314f63f8d83441daf42d29ee25d8c0b19a9dbc37939", size = 32115, upload-time = "2024-10-17T19:41:56.63Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/7d/85/67eb86f25b1857a7669c4ad7a46b439e55c5301cbcb08b9ce8fa9125700d/phx_class_registry-5.1.1-py3-none-any.whl", hash = "sha256:b093ecc1dad34c5dc6eda2530046d956f2303a5cfaa543bf7fba35ce3c7b1672", size = 15732, upload-time = "2024-10-17T19:41:54.592Z" },
+]
+
+[[package]]
+name = "phx-class-registry"
+version = "6.0.0"
+source = { registry = "https://pypi.org/simple" }
+resolution-markers = [
+    "python_full_version >= '3.14' and sys_platform == 'win32'",
+    "python_full_version >= '3.14' and sys_platform == 'emscripten'",
+    "python_full_version >= '3.14' and sys_platform != 'emscripten' and sys_platform != 'win32'",
+    "python_full_version >= '3.12' and python_full_version < '3.14' and sys_platform == 'win32'",
+    "python_full_version >= '3.12' and python_full_version < '3.14' and sys_platform == 'emscripten'",
+    "python_full_version >= '3.12' and python_full_version < '3.14' and sys_platform != 'emscripten' and sys_platform != 'win32'",
+]
+dependencies = [
+    { name = "typing-extensions", marker = "python_full_version < '3.13'" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/17/bf/3e6172307841ade6403000e11a58f9deca1480f04c45be2134177173de69/phx_class_registry-6.0.0.tar.gz", hash = "sha256:7253cc4598bb84dbd83bb83e75b6cb121bfdfba8aaa899f9d975ebefeedd35c2", size = 323118, upload-time = "2026-11-07T19:59:45.119Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/3d/e5/6da6d558f27752eb1672e79ce3a9675220b098221dc15086e8a2e9d51c6f/phx_class_registry-6.0.0-py3-none-any.whl", hash = "sha256:9aaac6c595d3c920a7a8ef866c0c8e912ae53bd9bfbf2cc41c2d6ef015898d95", size = 17091, upload-time = "2026-11-07T19:59:43.109Z" },
+]
+
+[[package]]
 name = "pillow"
 version = "12.3.0"
 source = { registry = "https://pypi.org/simple" }
@@ -2751,7 +2785,6 @@ dependencies = [
     { name = "astropy", version = "6.1.7", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.11'" },
     { name = "astropy", version = "8.0.3", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.11'" },
     { name = "betagen" },
-    { name = "class-registry" },
     { name = "colorama" },
     { name = "cython" },
     { name = "dotmap" },
@@ -2772,12 +2805,16 @@ dependencies = [
     { name = "omegaconf" },
     { name = "pandas", version = "2.3.3", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.11'" },
     { name = "pandas", version = "3.1.2", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.11'" },
+    { name = "phx-class-registry", version = "5.1.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.11'" },
+    { name = "phx-class-registry", version = "5.1.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version == '3.11.*'" },
+    { name = "phx-class-registry", version = "6.0.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.12'" },
     { name = "pythreejs" },
     { name = "rich" },
     { name = "scipy", version = "1.15.3", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.11'" },
     { name = "scipy", version = "1.17.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version == '3.11.*'" },
     { name = "scipy", version = "1.18.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.12'" },
     { name = "setuptools" },
+    { name = "six" },
     { name = "tqdm" },
 ]
 
@@ -2793,7 +2830,6 @@ dev = [
 requires-dist = [
     { name = "astropy" },
     { name = "betagen" },
-    { name = "class-registry" },
     { name = "colorama" },
     { name = "cython" },
     { name = "dotmap" },
@@ -2808,12 +2844,14 @@ requires-dist = [
     { name = "numpy", specifier = ">=2" },
     { name = "omegaconf" },
     { name = "pandas" },
+    { name = "phx-class-registry" },
     { name = "pytest", marker = "extra == 'dev'" },
     { name = "pytest-cov", marker = "extra == 'dev'" },
     { name = "pythreejs" },
     { name = "rich" },
     { name = "scipy" },
     { name = "setuptools", specifier = "<81" },
+    { name = "six" },
     { name = "tqdm" },
 ]
 provides-extras = ["dev"]

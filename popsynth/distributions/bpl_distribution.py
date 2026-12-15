@@ -88,12 +88,12 @@ def integrate_pl(x0, x1, x2, a1, a2):
 
     # compute the integral of each piece analytically
     if a1 == -1.0:
-        int_1 = 1 / np.log(x1 / x0)
+        int_1 = np.log(x1 / x0)
     else:
         int_1 = (np.power(x1, a1 + 1.0) - np.power(x0, a1 + 1.0)) / (a1 + 1)
 
     if a2 == -1.0:
-        int_2 = np.power(x1, a1 - a2) * (1 / np.log(x2 / x1))
+        int_2 = np.power(x1, a1 - a2) * np.log(x2 / x1)
     else:
         int_2 = (np.power(x1, a1 - a2) *
                  (np.power(x2, a2 + 1.0) - np.power(x1, a2 + 1.0)) / (a2 + 1))
@@ -172,7 +172,7 @@ def sample_bpl(u, x0, x1, x2, a1, a2, rng=None):
 
     # inverse transform sample the lower part for the "successes"
     if a1 == -1.0:
-        out[idx] = x0 * np.exp(u[idx] / (1 / np.log(x1 / x0)))
+        out[idx] = x0 * np.exp(u[idx] * np.log(x1 / x0))
     else:
         out[idx] = np.power(
             u[idx] * (np.power(x1, a1 + 1.0) - np.power(x0, a1 + 1.0)) +
@@ -182,7 +182,7 @@ def sample_bpl(u, x0, x1, x2, a1, a2, rng=None):
 
     # inverse transform sample the upper part for the "failures"
     if a2 == -1.0:
-        out[~idx] = x1 * np.exp(u[~idx] / (1 / np.log(x2 / x1)))
+        out[~idx] = x1 * np.exp(u[~idx] * np.log(x2 / x1))
     else:
         out[~idx] = np.power(
             u[~idx] * (np.power(x2, a2 + 1.0) - np.power(x1, a2 + 1.0)) +
